@@ -2,6 +2,14 @@
 
 Use this plugin with an existing OpenClaw gateway on your laptop, workstation, or VPS. Docker is only a development smoke-test harness for this repository.
 
+## Updating an existing installation
+
+```bash
+npx --yes github:workcio/openclaw-leadtime-plugin update
+```
+
+Restart the OpenClaw gateway afterward. The command replaces the generated plugin runtime but preserves `~/.openclaw/openclaw.json`, bot credentials, and the existing Leadtime connection.
+
 ## What You Need
 
 - A Leadtime self-hosted bot.
@@ -112,7 +120,7 @@ The wizard writes this shape under `plugins.entries.leadtime.config`:
           "webhookPath": "/leadtime/webhook",
           "openClawGatewayBaseUrl": "http://127.0.0.1:18789",
           "runner": {
-            "timeoutSeconds": 900,
+            "timeoutSeconds": 172800,
             "thinking": "minimal"
           },
           "bots": [

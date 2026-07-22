@@ -1,5 +1,7 @@
 import { normalizeResolvedSecretInputString } from "openclaw/plugin-sdk/secret-input";
 
+export const MIN_RUNNER_TIMEOUT_SECONDS = 48 * 60 * 60;
+
 export type LeadtimeBotMode = "basic" | "full";
 
 export type LeadtimeBotConfig = {
@@ -99,8 +101,8 @@ export function parsePluginConfig(raw: Record<string, unknown> | undefined): Lea
       command: readString(rawRunner.command, "openclaw"),
       timeoutSeconds:
         typeof rawRunner.timeoutSeconds === "number" && Number.isFinite(rawRunner.timeoutSeconds)
-          ? Math.max(30, Math.floor(rawRunner.timeoutSeconds))
-          : 900,
+          ? Math.max(MIN_RUNNER_TIMEOUT_SECONDS, Math.floor(rawRunner.timeoutSeconds))
+          : MIN_RUNNER_TIMEOUT_SECONDS,
       thinking: readString(rawRunner.thinking) || undefined,
     },
     bots,

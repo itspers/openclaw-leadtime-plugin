@@ -1,5 +1,7 @@
 export type SetupMode = "basic" | "full";
 
+const DEFAULT_RUNNER_TIMEOUT_SECONDS = 48 * 60 * 60;
+
 export type SetupBotInput = {
   name?: string;
   botUserId: string;
@@ -50,7 +52,7 @@ export function buildOpenClawPluginConfig(input: SetupInput): Record<string, unk
       port: 9339,
     },
     runner: {
-      timeoutSeconds: 900,
+      timeoutSeconds: DEFAULT_RUNNER_TIMEOUT_SECONDS,
       thinking: "minimal",
     },
     bots: [buildOpenClawBotConfig(input.bot)],
@@ -113,7 +115,7 @@ function mergeLeadtimePluginConfig(existing: unknown, input: SetupInput): Record
         ? previous["connector"]
         : { host: "0.0.0.0", port: 9339 },
     runner: {
-      timeoutSeconds: 900,
+      timeoutSeconds: DEFAULT_RUNNER_TIMEOUT_SECONDS,
       thinking: "minimal",
       ...(previous["runner"] && typeof previous["runner"] === "object" && !Array.isArray(previous["runner"])
         ? previous["runner"] as Record<string, unknown>

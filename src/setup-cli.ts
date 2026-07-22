@@ -23,13 +23,25 @@ import {
 type Args = Record<string, string | boolean>;
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
+  const values = process.argv.slice(2);
+  const command = values[0]?.startsWith("--") ? "setup" : values.shift() || "setup";
+  const args = parseArgs(values);
   if (args["help"]) {
     printHelp();
     return;
   }
 
   const configPath = stringArg(args, "config") || join(homedir(), ".openclaw", "openclaw.json");
+
+  if (command === "update") {
+    const runtimePackagePath = writeRuntimePackage(dirname(configPath));
+    console.log(`Updated the Leadtime OpenClaw runtime at ${runtimePackagePath}.`);
+    console.log("Restart the OpenClaw gateway to load the update.");
+    return;
+  }
+  if (command !== "setup") {
+    throw new Error(`Unknown command: ${command}. Expected setup or update.`);
+  }
 
   if (args["print-agent-prompt"]) {
     const prompt = buildAgentInstallPrompt({
@@ -431,6 +443,7 @@ function printHelp() {
 
 Usage:
   leadtime-openclaw setup
+  leadtime-openclaw update
   leadtime-openclaw --leadtime-base-url https://leadtime.app --claim <setup-code>
   leadtime-openclaw --leadtime-base-url https://leadtime.app --connector-public-url https://agent.example.com --bot-user-id <id> --bot-pat <pat> --webhook-secret <secret>
   leadtime-openclaw --print-agent-prompt --leadtime-base-url https://leadtime.app --bot-user-id <id>
@@ -454,6 +467,7 @@ Options:
 
 Setup writes a runtime-only plugin package under ~/.openclaw/plugins/leadtime-runtime.
 Install that generated runtime with openclaw plugins install --link; do not install the setup CLI package itself as an OpenClaw plugin.
+Update replaces only that runtime package and preserves OpenClaw configuration and Leadtime credentials.
 `);
 }
 
