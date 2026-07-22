@@ -23,6 +23,16 @@ openclaw plugins install --link ~/.openclaw/plugins/leadtime-runtime
 openclaw plugins enable leadtime
 ```
 
+## Update
+
+Refresh the installed runtime without changing OpenClaw configuration or Leadtime credentials:
+
+```bash
+npx --yes github:workcio/openclaw-leadtime-plugin update
+```
+
+Then restart the OpenClaw gateway. A new Leadtime setup code is not required.
+
 For local development:
 
 ```bash
@@ -58,7 +68,7 @@ For step-by-step setup, existing VPS/local gateway notes, and agent-assisted ins
             "port": 9339
           },
           "runner": {
-            "timeoutSeconds": 900,
+            "timeoutSeconds": 172800,
             "thinking": "medium"
           },
           "bots": [

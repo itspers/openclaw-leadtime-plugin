@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePluginConfig } from "../src/config.js";
+import { MIN_RUNNER_TIMEOUT_SECONDS, parsePluginConfig } from "../src/config.js";
 
 describe("plugin config", () => {
   it("parses multiple bots", () => {
@@ -27,5 +27,22 @@ describe("plugin config", () => {
     expect(config.bots[0]?.botPat).toBe("pat-1");
     expect(config.bots[0]?.mode).toBe("full");
     expect(config.bots[1]?.mode).toBe("basic");
+    expect(config.runner.timeoutSeconds).toBe(MIN_RUNNER_TIMEOUT_SECONDS);
+  });
+
+  it("upgrades legacy short runner timeouts", () => {
+    const config = parsePluginConfig({
+      leadtimeBaseUrl: "https://leadtime.app/api",
+      runner: { timeoutSeconds: 900 },
+      bots: [
+        {
+          botUserId: "bot-1",
+          botPat: "pat-1",
+          webhookSecret: "secret-1",
+        },
+      ],
+    });
+
+    expect(config.runner.timeoutSeconds).toBe(MIN_RUNNER_TIMEOUT_SECONDS);
   });
 });

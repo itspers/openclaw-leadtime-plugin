@@ -33,6 +33,7 @@ describe("setup config helpers", () => {
     expect(config).toMatchObject({
       leadtimeBaseUrl: "https://leadtime.app/api",
       webhookPath: "/leadtime/webhook",
+      runner: { timeoutSeconds: 172800 },
       bots: [
         {
           botUserId: "bot-1",
@@ -66,6 +67,7 @@ describe("setup config helpers", () => {
     expect((merged.plugins as any).entries.other).toEqual({ enabled: true });
     expect((merged.agents as any).defaults.skipBootstrap).toBe(true);
     expect((merged.plugins as any).entries.leadtime.enabled).toBe(true);
+    expect((merged.plugins as any).entries.leadtime.config.runner.timeoutSeconds).toBe(172800);
     expect((merged.plugins as any).entries.leadtime.config.bots[0].mode).toBe("full");
   });
 
